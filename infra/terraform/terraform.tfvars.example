@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (gitignored) and populate with your GCP project values.
+project_id         = "your-gcp-project-id"
+region             = "us-central1"
+environment        = "dev"
+agent_display_name = "family-travel-concierge-agent"
+fast_model         = "gemini-2.5-flash"
+reasoning_model    = "gemini-2.5-pro"
+enable_cloud_dlp   = true
+enable_model_armor = false
+container_image    = ""

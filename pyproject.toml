@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "family-travel-concierge-agent"
+version = "1.0.0"
+description = "Multi-agent Family Travel Concierge built with Google ADK featuring itinerary planning, human-in-the-loop reservations, hybrid Google Calendar sync, OpenTelemetry tracing, PII redaction, and Terraform IaC."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Family Travel Concierge Contributors" },
+]
+keywords = [
+    "google-adk",
+    "ai-agents",
+    "multi-agent",
+    "travel-concierge",
+    "opentelemetry",
+    "vertex-ai",
+    "agentops",
+]
+dependencies = [
+    "google-adk>=1.16.0",
+    "google-genai>=1.20.0",
+    "pydantic>=2.9.0",
+    "structlog>=24.4.0",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.27.0",
+    "sqlalchemy>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-aiplatform[adk,agent_engines]>=1.110.0",
+    "google-cloud-secret-manager>=2.21.0",
+    "google-cloud-dlp>=3.25.0",
+    "google-cloud-logging>=3.11.0",
+    "google-cloud-modelarmor>=0.1.0",
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+    "google-api-python-client>=2.149.0",
+    "google-auth>=2.35.0",
+    "google-auth-oauthlib>=1.2.1",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.0",
+    "mypy>=1.12.0",
+]
+
+[project.scripts]
+travel-concierge = "travel_concierge.cli:main"
+travel-concierge-eval = "eval.run_evaluation:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["travel_concierge"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
